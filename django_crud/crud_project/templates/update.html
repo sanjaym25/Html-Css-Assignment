@@ -1,0 +1,45 @@
+{% block content %}
+{% load static %}
+<style>
+.bg{
+    /* background-color: rgb(186, 221, 235); */
+    /* background:linear-gradient(rgb(228, 151, 228),rgb(204, 120, 134)) */
+    background:linear-gradient(rgb(155, 223, 228),rgb(216, 156, 198))
+}
+</style>
+<link rel="stylesheet" href="{% static 'bootstrap\css\bootstrap.min.css'%}">
+<div class="container">
+    <div class="row  justify-content-center">
+        <div class="col-4 border rounded-4 bg my-5">
+            <h2 class="text-center text-primary fw-bold my-3">Update Details</h2>
+            <div class="border"></div>
+            <form action="/updateData/{{datas.id}}" method="POST" autocomplete="off">
+                {% csrf_token %}
+                <div class="my-3">
+                    <lable for="name" class="form-lable fw-bold">Name</lable>
+                    <input type="text" class="form-control" id="name" value ="{{datas.Name}}" name="name" required>
+                </div>
+                <div class="my-3">
+                    <lable for="age" class="form-lable fw-bold">Age</lable>
+                    <input type="text" class="form-control" id="age" value ="{{datas.Age}}" name="age" required>
+                </div>
+                <div class="my-3">
+                    <lable for="contact" class="form-lable fw-bold">Contact</lable>
+                    <input type="number" class="form-control" id="contact" value ="{{datas.Contact}}" name="contact" required>
+                </div>
+                <div class="my-3">
+                    <lable for="address" class="form-lable fw-bold">Address</lable>
+                    <input type="text" class="form-control" id="address" value ="{{datas.Address}}" name="address" required>
+                </div>
+                <div class="my-3">
+                    <lable for="email" class="form-lable fw-bold">Email</lable>
+                    <input type="email" class="form-control" id="email" value ="{{datas.Email}}" name="email" required>
+                </div>
+                <div class="my-3 text-center">
+                   <button class="btn btn-outline-success w-75">Update Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

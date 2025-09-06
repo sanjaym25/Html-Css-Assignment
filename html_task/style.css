@@ -1,0 +1,97 @@
+
+table {
+    border-collapse: collapse;
+    width: 65rem;
+}
+.table-row td {
+    padding: 5px;
+}
+.table-row td span {
+    font-weight: bold;
+}
+.col-2 {
+    width: 16%;
+}
+.col-12 {
+    width: 60rem;
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+ .col-9 {
+    width: 67%;
+}
+.header,
+h4 {
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.header .ms {
+    letter-spacing: 3px;
+    font-weight: 300;
+}
+.main {
+    justify-content: center;
+}
+.im {
+    display: flex;
+    justify-content: flex-end;
+}
+.heading h4 {
+    padding-right: 25px;
+    margin: 0%;
+}
+.container {
+    width: fit-content;
+    border: 1px solid;
+    padding-top: 10px;
+}
+.row-border {
+    border-bottom: transparent;
+    padding: 5px;
+}
+.tot {
+    text-align: center;
+}
+.footer tr td{
+    text-align: center;
+}
+.design img{
+   left: 0; 
+   width: 41rem;
+   height: 70px;
+}
+.last{
+    position: relative;
+}
+.design-1{
+    width: 24rem;
+    right: 0;
+    height: 70px;
+    background-color: rgba(158, 157, 157, 0.648);
+    
+}
+.container-1{
+    width: fit-content;
+    padding: 5px;
+    border: 5px solid rgb(104, 103, 103);
+    margin: auto;
+    background: linear-gradient(to right, rgb(255, 243, 224), rgba(185, 219, 176, 0.89) 50%, rgb(255, 250, 224));
+}
+.sign{
+    position: absolute;
+    left: 50px;
+    bottom: -10px;
+}
+.sign-1{
+    position: absolute;
+    right: 20px;
+    bottom: -10px;
+}
+.sign-3{
+    position: absolute;
+    right: 100px;
+    
+}

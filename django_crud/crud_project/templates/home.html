@@ -1,0 +1,121 @@
+{% block content %}
+{% load static %}
+<style>
+    .form{
+    box-shadow: 2px 2px 2px 2px black;
+}
+body{
+    background:linear-gradient(rgb(235, 224, 224));
+}
+.bg{
+    /* background-color: rgb(186, 221, 235); */
+    /* background:linear-gradient(rgb(228, 151, 228),rgb(204, 120, 134)) */
+    background:linear-gradient(rgb(155, 223, 228),rgb(216, 156, 198))
+
+}
+</style>
+<link rel="stylesheet" href="{% static 'bootstrap\css\bootstrap.min.css'%}">
+<link rel="stylesheet" href="{% static 'css\style.css'}">
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-4 border rounded-4 bg my-5 form">
+        {% if messages %}
+        {% for msg in messages %}
+        {% if msg.tags == 'error' %}
+        <div class="alert alert-danger">
+            {{msg}}
+        </div>
+        {% else %}
+        <div class="alert alert-{{msg.tags}}">
+            {{msg}}
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+            <h2 class="text-center text-primary fw-bold mt-5">Registration</h2>
+            <div class="border"></div>
+            <form action="insertData" method="POST" autocomplete="off"
+                novalidate>
+                {% csrf_token %}
+                <div class="my-3">
+                    <lable for="name" class="form-lable fw-bold">Name</lable>
+                    <input type="text" class="form-control" id="name"
+                        name="name" required>
+                </div>
+                <div class="my-3">
+                    <lable for="age" class="form-lable fw-bold">Age</lable>
+                    <input type="number" class="form-control" id="age"
+                        name="age" required>
+                </div>
+                <div class="my-3">
+                    <lable for="contact"
+                        class="form-lable fw-bold">Contact</lable>
+                    <input type="number" class="form-control" id="contact"
+                        name="contact" required>
+                </div>
+                <div class="my-3">
+                    <lable for="address"
+                        class="form-lable fw-bold">Address</lable>
+                    <input type="text" class="form-control" id="address"
+                        name="address" required>
+                </div>
+                <div class="my-3">
+                    <lable for="email" class="form-lable fw-bold">Email</lable>
+                    <input type="email" class="form-control" id="email"
+                        name="email" required>
+                </div>
+                <div class="my-3 text-center">
+                    <button class="btn btn-outline-success w-75">Register
+                        Now</button>
+                </div>
+            </form>
+        </div>
+        {% if datas %}
+        <div class="col-8 my-5">
+            <table
+                class="table table-bordered border-dark table-light form text-bold">
+                <thead>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Contact</th>
+                    <th>Address</th>
+                    <th>Email</th>
+                    <th>Update</th>
+                    <th>Delete</th>
+
+                </thead>
+                {% for data in datas %}
+                <tbody>
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{data.Name}}</td>
+                        <td>{{data.Age}}</td>
+                        <td>{{data.Contact}}</td>
+                        <td>{{data.Address}}</td>
+                        <td>{{data.Email}}</td>
+                        <td><a href="updateData\{{data.id}}" type="submit"
+                                class="btn btn-success fw-bold">Update</a></td>
+                        <td><a href="deleteData\{{data.id}}" type="submit"
+                                class="btn btn-danger fw-bold">Delect</a></td>
+                    </tr>
+
+                </tbody>
+                {% endfor %}
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+<script>
+setTimeout(function(){
+    aleart = document.getElementsByClassName("alert")
+    for(i=0; i< aleart.length; i++){
+        aleart[i].style.display="none"
+    }
+},2000
+)
+</script>
+</body>
